@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakthi Ramkumar · Content Development, EY Application</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --paper-line:rgba(28,36,49,0.06);
+    --ink:#1C2431;
+    --ink-soft:#3A4453;
+    --muted:#6B7280;
+    --accent:#8C1F2E;
+    --accent-soft:#C0525F;
+    --brass:#A9812E;
+    --rule:rgba(28,36,49,0.18);
+    --stamp-bg:rgba(140,31,46,0.05);
+    --paper-raise:#FBF9F4;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px) 0 0/100% 42px,
+      var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  ::selection{background:var(--accent);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent); font-weight:600;
+  }
+  .serif{font-family:'Newsreader',serif}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,243,236,0.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule);
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;padding:16px clamp(20px,4vw,48px)}
+  .brandmark{display:flex;align-items:center;gap:10px}
+  .brandmark .stamp-dot{width:9px;height:9px;background:var(--accent);border-radius:1px;transform:rotate(45deg)}
+  .brandmark span{font-family:'JetBrains Mono',monospace;font-size:.82rem;letter-spacing:.06em}
+  nav{display:flex;gap:22px}
+  nav a{
+    font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  nav a:hover{color:var(--accent);border-color:var(--accent)}
+  @media (max-width:720px){ nav{display:none} }
+
+  /* ===== HERO ===== */
+  .hero{padding:clamp(56px,9vw,104px) 0 56px;border-bottom:1px solid var(--rule)}
+  .hero .kicker{margin-bottom:18px}
+  .hero h1{
+    font-size:clamp(2.6rem,5.6vw,4.6rem);
+    line-height:1.04; font-weight:500; letter-spacing:-.01em;
+    max-width:15ch;
+  }
+  .hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
+  .hero .role{
+    margin-top:22px;max-width:640px;font-size:1.08rem;color:var(--ink-soft);
+  }
+  .hero .target{
+    margin-top:6px;font-size:.95rem;color:var(--muted);
+  }
+  .hero .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;
+    padding:12px 18px;border:1px solid var(--ink);text-decoration:none;color:var(--ink);
+    transition:background .2s,color .2s;
+  }
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+  .btn:not(.primary):hover{background:var(--ink);color:var(--paper)}
+
+  /* stat strip */
+  .stats{
+    margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .stat{padding:20px 18px;border-right:1px solid var(--rule)}
+  .stat:last-child{border-right:none}
+  .stat .num{font-family:'Newsreader',serif;font-size:2rem;color:var(--ink)}
+  .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  @media (max-width:720px){ .stats{grid-template-columns:repeat(2,1fr)} .stat:nth-child(2){border-right:none} }
+
+  /* ===== LIFECYCLE SPINE ===== */
+  .lifecycle{padding:56px 0;border-bottom:1px solid var(--rule)}
+  .lifecycle .intro{max-width:620px;margin-bottom:32px}
+  .lifecycle .intro p{color:var(--ink-soft);margin-top:10px}
+  .spine{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+  .spine::before{
+    content:'';position:absolute;top:17px;left:0;right:0;height:1px;background:var(--rule);
+    z-index:0;
+  }
+  @media (max-width:820px){ .spine{grid-template-columns:1fr;gap:14px} .spine::before{display:none} }
+  .stage{
+    position:relative;z-index:1;padding-right:14px;text-decoration:none;color:inherit;
+    display:block;
+  }
+  .stage .dot{
+    width:9px;height:9px;border-radius:50%;background:var(--paper);border:1.5px solid var(--ink);
+    margin-bottom:14px;transition:background .2s,border-color .2s;
+  }
+  .stage:hover .dot{background:var(--accent);border-color:var(--accent)}
+  .stage .idx{font-family:'JetBrains Mono',monospace;font-size:.66rem;color:var(--muted);letter-spacing:.05em}
+  .stage .name{font-family:'Newsreader',serif;font-size:1.12rem;margin-top:4px;line-height:1.2}
+  .stage .desc{font-size:.82rem;color:var(--muted);margin-top:6px;max-width:22ch}
+
+  /* ===== CASE STUDIES ===== */
+  .case{padding:clamp(48px,7vw,80px) 0;border-bottom:1px solid var(--rule);opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .case.in{opacity:1;transform:translateY(0)}
+  .case-tag{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+  .case-tag .stage-label{
+    font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);border:1px solid var(--accent);padding:3px 9px;
+  }
+  .case-tag .yr{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--muted)}
+  .case h2{font-size:clamp(1.5rem,2.8vw,2.15rem);font-weight:500;max-width:20ch;line-height:1.14}
+  .case .sub{margin-top:12px;color:var(--ink-soft);max-width:60ch;font-size:1rem}
+  .case-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;margin-top:28px;align-items:start}
+  @media (max-width:820px){ .case-grid{grid-template-columns:1fr} }
+  .case-body p{color:var(--ink-soft);margin-bottom:14px}
+  .case-body p:last-child{margin-bottom:0}
+  .case-body strong{color:var(--ink);font-weight:600}
+
+  .ledger{border:1px solid var(--rule);background:var(--paper-raise)}
+  .ledger-row{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--paper-line)}
+  .ledger-row:last-child{border-bottom:none}
+  .ledger-row .k{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.03em;color:var(--muted);text-transform:uppercase}
+  .ledger-row .v{font-size:.86rem;text-align:right;max-width:60%;color:var(--ink)}
+
+  .stamp{
+    margin-top:22px;display:inline-flex;align-items:center;gap:8px;
+    border:1.5px solid var(--brass);color:var(--brass);padding:7px 14px;
+    font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+    transform:rotate(-2deg);
+    transition:transform .5s cubic-bezier(.2,1.4,.4,1), opacity .5s ease;
+    opacity:0;
+  }
+  .case.in .stamp{opacity:1;transform:rotate(-2deg) scale(1)}
+  .stamp::before{content:'\25C6';font-size:.6rem}
+
+  /* ===== CI CONSOLE (interactive) ===== */
+  .ci-console{margin-top:32px;border:1px solid var(--rule);background:var(--paper-raise);padding:22px 24px}
+  .ci-console-head p{margin-top:6px}
+  .ci-sources{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .ci-chip{
+    font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.04em;
+    background:transparent;border:1px solid var(--ink);color:var(--ink);padding:8px 13px;cursor:pointer;
+    transition:background .18s,color .18s;
+  }
+  .ci-chip:hover{background:var(--ink);color:var(--paper)}
+  .ci-chip.active{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .ci-readout{
+    margin-top:16px;min-height:52px;padding:14px 16px;border-left:2px solid var(--rule);
+    font-size:.9rem;color:var(--ink-soft);display:flex;align-items:center;
+  }
+  .ci-readout.filled{border-left-color:var(--accent)}
+  .ci-readout-placeholder{color:var(--muted);font-style:italic}
+  .ci-run{margin-top:6px;cursor:pointer}
+  .ci-run:disabled{opacity:.4;cursor:not-allowed}
+  .ci-result{
+    margin-top:16px;padding:16px;border:1px dashed var(--brass);background:var(--stamp-bg);
+    font-size:.9rem;color:var(--ink);max-height:0;overflow:hidden;opacity:0;
+    transition:max-height .5s ease,opacity .5s ease,padding .5s ease;
+  }
+  .ci-result.show{max-height:220px;opacity:1}
+  .ci-result strong{color:var(--accent)}
+
+  /* ===== SKILLS ===== */
+  .skills{padding:56px 0;border-bottom:1px solid var(--rule)}
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:28px}
+  @media (max-width:720px){ .skill-grid{grid-template-columns:1fr} }
+  .skill-cell{background:var(--paper);padding:22px 24px}
+  .skill-cell h3{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  .skill-cell p{font-size:.92rem;color:var(--ink-soft);line-height:1.6}
+
+  /* ===== CLOSE ===== */
+  .close{padding:clamp(56px,9vw,100px) 0}
+  .close h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:500;max-width:16ch}
+  .close p{margin-top:16px;color:var(--ink-soft);max-width:56ch}
+  .close .cta-row{margin-top:28px}
+  footer{padding:22px clamp(20px,4vw,48px);border-top:1px solid var(--rule);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer span{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--muted);letter-spacing:.03em}
+
+  @media (prefers-reduced-motion:reduce){
+    .case,.stamp{transition:none;opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <div class="brandmark"><span class="stamp-dot"></span><span>S. RAMKUMAR · CONTENT DEV. FILE</span></div>
+    <nav>
+      <a href="#lifecycle">Lifecycle</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="kicker eyebrow">Prepared for EY · GTM Content Development Specialist (Assistant Director)</div>
+    <h1 class="serif">Five years running a content function like a <em>desk</em>, not a department of one.</h1>
+    <p class="role">I built and governed the content function for a B2B SaaS platform end-to-end: planning, sourcing, drafting, editorial review, activation, and performance tracking. Generative AI went into that workflow years before it was standard practice.</p>
+    <p class="target">Sakthi Ramkumar · Chennai, India · Available immediately, self-employed since May 2026</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:ramkr_31@outlook.com">Email me</a>
+      <a class="btn" href="https://linkedin.com/in/sakthiramkumar" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="#work">See the work ↓</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="num serif">43%</div><div class="lbl">Inbound pipeline from owned content</div></div>
+      <div class="stat"><div class="num serif">5×</div><div class="lbl">Concurrent programmes, zero missed launches</div></div>
+      <div class="stat"><div class="num serif">4</div><div class="lbl">Person team led &amp; edited</div></div>
+      <div class="stat"><div class="num serif">3</div><div class="lbl">Markets: India, U.S., Singapore</div></div>
+    </div>
+  </section>
+
+  <!-- LIFECYCLE SPINE -->
+  <section class="lifecycle" id="lifecycle">
+    <div class="intro">
+      <div class="eyebrow">The way I actually work</div>
+      <p class="serif" style="font-size:1.3rem;">Every case study below sits on the same five-stage lifecycle EY's CoE runs on.</p>
+    </div>
+    <div class="spine">
+      <a class="stage" href="#case-1"><span class="dot"></span><div class="idx">01</div><div class="name serif">Plan &amp; Diagnose</div><div class="desc">Gap analysis before a brief gets written</div></a>
+      <a class="stage" href="#case-1"><span class="dot"></span><div class="idx">02</div><div class="name serif">Source &amp; Co-Create</div><div class="desc">Built with product, sales, and customers</div></a>
+      <a class="stage" href="#case-2"><span class="dot"></span><div class="idx">03</div><div class="name serif">Draft &amp; Storytell</div><div class="desc">First drafts, now with LLMs in the loop</div></a>
+      <a class="stage" href="#case-3"><span class="dot"></span><div class="idx">04</div><div class="name serif">Edit &amp; Govern</div><div class="desc">One consistency bar, every asset, five years</div></a>
+      <a class="stage" href="#case-4"><span class="dot"></span><div class="idx">05</div><div class="name serif">Activate &amp; Track</div><div class="desc">Shipped across markets, measured after</div></a>
+    </div>
+  </section>
+
+  <div id="work">
+
+  <!-- CASE 1 -->
+  <section class="case" id="case-1">
+    <div class="case-tag">
+      <span class="stage-label">Plan &amp; Source</span>
+      <span class="yr">2021 – 2026</span>
+    </div>
+    <h2 class="serif">Building the content engine that carried 43% of inbound pipeline</h2>
+    <p class="sub">One person, occasional freelance support, and a standing question: what does the funnel actually need this quarter that it doesn't have yet.</p>
+    <div class="case-grid">
+      <div class="case-body">
+        <p>TrainerCentral had no content function when I joined: no SEO presence, no case studies, no comparison content against the competitors prospects were actually evaluating us alongside. I started by diagnosing the gap, stage by stage, to find what the funnel was missing and where.</p>
+        <p>From there I sourced and co-created across formats: SEO articles, competitor comparison pages, community threads, customer case studies, and solution briefs. Each one was written to a brief tied back to a funnel gap, not to a content calendar for its own sake.</p>
+        <p>The engine ended up carrying <strong>43% of all inbound pipeline</strong>. Community-sourced content alone converted at 12%, well above paid-channel benchmarks for the category.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row"><span class="k">Formats owned</span><span class="v">SEO, comparison pages, case studies, solution briefs, webinars</span></div>
+        <div class="ledger-row"><span class="k">Sourcing model</span><span class="v">Customer interviews, win/loss data, community threads</span></div>
+        <div class="ledger-row"><span class="k">Inbound share</span><span class="v">43% of pipeline</span></div>
+        <div class="ledger-row"><span class="k">Best-converting asset</span><span class="v">Community content, 12% conversion</span></div>
+      </div>
+    </div>
+    <div class="stamp">Shipped · Live</div>
+  </section>
+
+  <!-- CASE 2 -->
+  <section class="case" id="case-2">
+    <div class="case-tag">
+      <span class="stage-label">Draft &amp; Diagnose · GenAI</span>
+      <span class="yr">2023 – 2026</span>
+    </div>
+    <h2 class="serif">Putting generative AI inside the workflow, not next to it</h2>
+    <p class="sub">The brief: use LLMs to move faster on drafts and diagnosis, without letting an editor's job become a rubber stamp.</p>
+    <div class="case-grid">
+      <div class="case-body">
+        <p>I integrated LLMs directly into content production: first drafts of solution briefs, landing pages, webinar scripts, and demo narratives, plus voice-of-customer synthesis from interview transcripts and review data. Every AI-drafted asset still went through the same editorial pass as anything written from scratch. The model changed the speed of a first draft, not the standard for a final one.</p>
+        <p>On the diagnostic side, I built a monitoring system on the Claude API that aggregated signals across four separate sources (G2, Capterra, Reddit, and CRM win/loss notes) and classified them by theme and urgency. It caught something no single source showed clearly: enterprise buyers kept citing a compliance gap as a blocker, scattered across deal notes rather than sitting in any one report.</p>
+        <p>I turned that into a quantified business case. The gap was prioritised onto the roadmap within a quarter, and stalled six-figure deals started moving again.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row"><span class="k">AI in the loop for</span><span class="v">First drafts, VoC synthesis, signal aggregation</span></div>
+        <div class="ledger-row"><span class="k">Signal sources</span><span class="v">G2 · Capterra · Reddit · CRM win/loss</span></div>
+        <div class="ledger-row"><span class="k">Editorial standard</span><span class="v">Unchanged, every AI draft reviewed</span></div>
+        <div class="ledger-row"><span class="k">Business outcome</span><span class="v">Roadmap prioritised, deal velocity restored</span></div>
+      </div>
+    </div>
+
+    <div class="ci-console">
+      <div class="ci-console-head">
+        <span class="eyebrow">Try it</span>
+        <p class="serif" style="font-size:1.05rem;">Click a source to see what the monitor picked up that quarter.</p>
+      </div>
+      <div class="ci-sources">
+        <button class="ci-chip" data-source="g2" type="button">G2</button>
+        <button class="ci-chip" data-source="capterra" type="button">Capterra</button>
+        <button class="ci-chip" data-source="reddit" type="button">Reddit</button>
+        <button class="ci-chip" data-source="crm" type="button">CRM Notes</button>
+      </div>
+      <div class="ci-readout" id="ciReadout"><span class="ci-readout-placeholder">Select a source above.</span></div>
+      <button class="btn ci-run" id="ciRun" type="button" disabled>Run pattern analysis</button>
+      <div class="ci-result" id="ciResult"></div>
+    </div>
+
+    <div class="stamp">Reviewed · Approved</div>
+  </section>
+
+  <!-- CASE 3 -->
+  <section class="case" id="case-3">
+    <div class="case-tag">
+      <span class="stage-label">Edit &amp; Govern</span>
+      <span class="yr">2021 – 2026</span>
+    </div>
+    <h2 class="serif">Five years as the only person who signed off on brand voice</h2>
+    <p class="sub">Every asset that went out under the brand, website, product, social, campaigns, passed the same desk before it shipped.</p>
+    <div class="case-grid">
+      <div class="case-body">
+        <p>I documented tone-of-voice standards early and held every surface to them for five years straight, across a growing library of formats and a growing team. As the group expanded to four people, my role shifted from writing everything myself to editorially reviewing everything: setting the brief, checking the draft against brand and accuracy standards, and running the retrospective that fed the next cycle.</p>
+        <p>The same governance extended to outside partners. I briefed and reviewed every external agency and freelancer engagement, and held contracted work to the identical consistency bar as in-house output. Ten-plus long-form case studies across healthcare, enterprise L&amp;D, and non-profit verticals were built this way, each one structured for reuse across sales, press, and executive audiences without a rewrite.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row"><span class="k">Team governed</span><span class="v">4-person content &amp; marketing team</span></div>
+        <div class="ledger-row"><span class="k">Brand ownership</span><span class="v">5 years, sole sign-off</span></div>
+        <div class="ledger-row"><span class="k">Vendor oversight</span><span class="v">External agencies &amp; freelancers, briefed + reviewed</span></div>
+        <div class="ledger-row"><span class="k">Long-form output</span><span class="v">10+ case studies, 3 verticals</span></div>
+      </div>
+    </div>
+    <div class="stamp">Consistent · Five Years</div>
+  </section>
+
+  <!-- CASE 4 -->
+  <section class="case" id="case-4">
+    <div class="case-tag">
+      <span class="stage-label">Activate &amp; Track</span>
+      <span class="yr">2020 – 2026</span>
+    </div>
+    <h2 class="serif">Running five programmes at once without missing a launch</h2>
+    <p class="sub">The unglamorous half of content work: keeping every team launch-ready at the same time, across three markets.</p>
+    <div class="case-grid">
+      <div class="case-body">
+        <p>At any given point, I was coordinating up to five concurrent content and GTM programmes across Demand Generation, Content, Product, and Sales: timelines, stakeholder sign-off, and delivery, across teams that didn't report to me. Over six years, none of it produced a missed major launch.</p>
+        <p>I also ran the direct line back to the people the content was for: quarterly in-person advisory sessions with 30–40 customers and executives, structured to produce specific inputs rather than general feedback, feeding straight into the next content and roadmap cycle. The India market, built from nothing, scaled to 30% of global pipeline. The same playbook was then reused to launch Singapore faster than the original market was built.</p>
+      </div>
+      <div class="ledger">
+        <div class="ledger-row"><span class="k">Concurrent programmes</span><span class="v">Up to 5, across 4 internal teams</span></div>
+        <div class="ledger-row"><span class="k">Track record</span><span class="v">6 years, zero missed major launches</span></div>
+        <div class="ledger-row"><span class="k">Stakeholder input</span><span class="v">Quarterly advisory, 30–40 attendees</span></div>
+        <div class="ledger-row"><span class="k">Markets activated</span><span class="v">India (30% of pipeline) → Singapore</span></div>
+      </div>
+    </div>
+    <div class="stamp">Activated · On Time</div>
+  </section>
+
+  </div>
+
+  <!-- SKILLS -->
+  <section class="skills" id="skills">
+    <div class="eyebrow">On file</div>
+    <p class="serif" style="font-size:1.3rem;margin-top:8px;">What's in the toolkit</p>
+    <div class="skill-grid">
+      <div class="skill-cell">
+        <h3>Content &amp; Editorial</h3>
+        <p>Content lifecycle management, storytelling &amp; copywriting, editorial review &amp; governance, curation &amp; performance tracking, case studies, thought leadership, solution briefs, sales collateral.</p>
+      </div>
+      <div class="skill-cell">
+        <h3>GenAI &amp; Content Tools</h3>
+        <p>Claude, ChatGPT, LLM-assisted content production, AI workflow design, content management systems, Microsoft Office (Word, Excel, PowerPoint).</p>
+      </div>
+      <div class="skill-cell">
+        <h3>Program &amp; Stakeholder Management</h3>
+        <p>Cross-functional project coordination, multi-market delivery (India / U.S. / Singapore), executive &amp; customer advisory facilitation, vendor &amp; agency management, budget management.</p>
+      </div>
+      <div class="skill-cell">
+        <h3>Analytics &amp; Reporting</h3>
+        <p>GA4, Zoho Analytics, Ahrefs, content performance reporting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close" id="contact">
+    <div class="eyebrow">Next</div>
+    <h2 class="serif">Happy to walk through any of this in more depth.</h2>
+    <p>I'd welcome the chance to talk through how this experience plugs into EY's Content Center of Excellence: timelines, formats, or the AI workflow itself.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:ramkr_31@outlook.com">Email</a>
+      <a class="btn" href="https://linkedin.com/in/sakthiramkumar" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>SAKTHI RAMKUMAR · CONTENT DEVELOPMENT FILE</span>
+  <span>Prepared for EY · GTM Content Development Specialist</span>
+</footer>
+
+<script>
+  // Interactive competitive-intelligence console (Case 2)
+  const ciData = {
+    g2: 'G2 review, enterprise buyer: "Missing SCORM import support. That is a dealbreaker for our LMS migration."',
+    capterra: 'Capterra, verified user: "No SCORM, no deal. Third review this month citing the same gap."',
+    reddit: 'r/elearning thread: "Anyone know if this platform supports SCORM packages? Evaluating it against two others."',
+    crm: 'Lost-deal note: "Prospect paused evaluation, cited inability to import existing SCORM content."',
+  };
+  const ciChips = document.querySelectorAll('.ci-chip');
+  const ciReadout = document.getElementById('ciReadout');
+  const ciRun = document.getElementById('ciRun');
+  const ciResult = document.getElementById('ciResult');
+  const seen = new Set();
+
+  ciChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      const src = chip.dataset.source;
+      ciChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      seen.add(src);
+      ciReadout.classList.add('filled');
+      ciReadout.innerHTML = '';
+      const label = document.createElement('span');
+      label.textContent = ciData[src];
+      ciReadout.appendChild(label);
+      if (seen.size >= 3) { ciRun.disabled = false; }
+    });
+  });
+
+  if (ciRun) {
+    ciRun.addEventListener('click', () => {
+      let i = 0;
+      const order = Array.from(ciChips);
+      const flash = setInterval(() => {
+        order.forEach(c => c.classList.remove('active'));
+        if (i < order.length) { order[i].classList.add('active'); i++; }
+        else {
+          clearInterval(flash);
+          order.forEach(c => c.classList.add('active'));
+          ciResult.innerHTML = '<strong>Pattern found across 4 sources.</strong> SCORM compliance cited as a blocker independently in each one. Business case built and sent to Product; the gap was prioritised onto the roadmap within one quarter.';
+          ciResult.classList.add('show');
+        }
+      }, 220);
+    });
+  }
+
+  const cases = document.querySelectorAll('.case');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.18 });
+    cases.forEach(c => io.observe(c));
+  } else {
+    cases.forEach(c => c.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
